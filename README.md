@@ -144,6 +144,12 @@ Enter the SMILES sequence in the application and click **Analyze Molecule** to g
 - Model performance evaluation dashboard.
 - Enhanced molecular analysis capabilities.
 
+
+## Chech out the live demo
+  https://molecularity-prediction-1.onrender.com
+
+
+
 ## 👩‍💻 Author
 
 **NANDHINI S**
