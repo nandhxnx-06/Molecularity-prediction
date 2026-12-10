@@ -1,403 +1,735 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Molecular Property Prediction Platform</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>MolecuLens | Molecular AI Analytics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins',sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
 }
 
-body{
-    min-height:100vh;
-    background:linear-gradient(135deg,#020617,#0f172a,#1e293b);
-    color:white;
-    overflow-x:hidden;
+body {
+    background: #f3f6fa;
+    color: #17243b;
+    min-height: 100vh;
 }
 
-.background{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    background:
-    radial-gradient(circle at 20% 20%,rgba(59,130,246,.25),transparent 30%),
-    radial-gradient(circle at 80% 30%,rgba(14,165,233,.20),transparent 30%),
-    radial-gradient(circle at 50% 80%,rgba(168,85,247,.15),transparent 30%);
-    animation:floatbg 12s infinite alternate;
+/* HEADER */
+
+.header {
+    background: #14243d;
+    color: white;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-@keyframes floatbg{
-    from{transform:scale(1);}
-    to{transform:scale(1.1);}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    font-weight: 800;
 }
 
-.container{
-    width:95%;
-    max-width:1400px;
-    margin:auto;
-    padding:30px 15px;
+.brand-icon {
+    background: #16b8b0;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
 }
 
-.header{
-    text-align:center;
-    margin-bottom:30px;
+.header-status {
+    color: #a8e9dc;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
 }
 
-.header h1{
-    font-size:3rem;
-    background:linear-gradient(to right,#38bdf8,#818cf8);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #36d399;
+    border-radius: 50%;
 }
 
-.header p{
-    color:#cbd5e1;
-    margin-top:10px;
+/* MAIN */
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+    padding: 42px 25px;
 }
 
-.main-grid{
-    display:grid;
-    grid-template-columns:1.6fr 1fr;
-    gap:25px;
+.welcome {
+    margin-bottom: 32px;
 }
 
-.card{
-    background:rgba(255,255,255,0.05);
-    backdrop-filter:blur(15px);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:22px;
-    padding:25px;
+.welcome small {
+    color: #0e9995;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
 }
 
-.card h2{
-    margin-bottom:20px;
+.welcome h1 {
+    font-size: 32px;
+    margin: 12px 0;
+    color: #14243d;
+    font-weight: 800;
 }
 
-.input-box{
-    width:100%;
-    padding:18px;
-    border-radius:12px;
-    border:1px solid #334155;
-    background:#0f172a;
-    color:white;
-    font-size:16px;
+.welcome p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
 }
 
-.input-box::placeholder{
-    color:#94a3b8;
+/* GRID */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 22px;
+    align-items: start;
 }
 
-.predict-btn{
-    width:100%;
-    margin-top:18px;
-    padding:18px;
-    border:none;
-    border-radius:12px;
-    cursor:pointer;
-    font-size:16px;
-    font-weight:600;
-    color:white;
-    background:linear-gradient(90deg,#3b82f6,#06b6d4);
-    transition:.3s;
+.card {
+    background: white;
+    border: 1px solid #e7edf4;
+    border-radius: 17px;
+    padding: 27px;
+    box-shadow: 0 5px 20px rgba(30,50,80,.035);
 }
 
-.predict-btn:hover{
-    transform:translateY(-2px);
+.card-heading {
+    font-size: 18px;
+    font-weight: 700;
+    color: #172b48;
 }
 
-.result{
-    margin-top:25px;
-    padding:25px;
-    border-radius:18px;
-    background:rgba(34,197,94,.08);
-    border:1px solid rgba(34,197,94,.2);
+.card-description {
+    font-size: 13px;
+    color: #8793a5;
+    margin-top: 8px;
+    margin-bottom: 27px;
 }
 
-.result h3{
-    color:#22c55e;
-    margin-bottom:15px;
+/* INPUT */
+
+.input-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #526176;
+    display: block;
+    margin-bottom: 12px;
+    letter-spacing: .5px;
 }
 
-.prediction-value{
-    font-size:48px;
-    font-weight:700;
-    margin-top:10px;
+.input-field {
+    width: 100%;
+    height: 57px;
+    border: 1px solid #dce4ee;
+    border-radius: 10px;
+    background: #f8fafc;
+    padding: 0 16px;
+    font-size: 15px;
+    color: #17243b;
+    outline: none;
+    transition: .2s;
 }
 
-.status{
-    margin-top:20px;
-    padding:15px;
-    border-radius:12px;
-    text-align:center;
-    font-weight:600;
+.input-field:focus {
+    border-color: #14aaa4;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(20,170,164,.09);
 }
 
-.low{
-    background:#7f1d1d;
-    color:#fecaca;
+.input-field::placeholder {
+    color: #a5afbd;
 }
 
-.medium{
-    background:#78350f;
-    color:#fde68a;
+.example {
+    font-size: 12px;
+    color: #8995a7;
+    margin-top: 12px;
 }
 
-.high{
-    background:#14532d;
-    color:#bbf7d0;
+.example span {
+    color: #099d9a;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 7px;
 }
 
-.stats{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:15px;
-    margin-top:25px;
+.predict-btn {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    background: #119e9a;
+    color: white;
+    padding: 16px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 25px;
+    cursor: pointer;
+    transition: .2s;
 }
 
-.stat-card{
-    background:rgba(255,255,255,.04);
-    border-radius:15px;
-    padding:18px;
-    text-align:center;
+.predict-btn:hover {
+    background: #087f7c;
+    transform: translateY(-2px);
 }
 
-.stat-card h4{
-    color:#94a3b8;
-    font-size:14px;
+/* EMPTY STATE */
+
+.empty-state {
+    margin-top: 25px;
+    padding: 27px 15px;
+    text-align: center;
+    background: #f6f9fc;
+    border: 1px dashed #d5e0eb;
+    border-radius: 13px;
 }
 
-.stat-card p{
-    margin-top:10px;
-    font-size:24px;
-    font-weight:600;
+.empty-icon {
+    font-size: 34px;
+    margin-bottom: 12px;
 }
 
-.side-card{
-    background:rgba(255,255,255,.04);
-    border-radius:15px;
-    padding:18px;
-    margin-bottom:15px;
+.empty-state h3 {
+    font-size: 14px;
+    color: #34445b;
 }
 
-.side-card h3{
-    font-size:15px;
-    color:#cbd5e1;
+.empty-state p {
+    font-size: 12px;
+    color: #929eaf;
+    margin-top: 8px;
 }
 
-.metric{
-    margin-top:10px;
-    font-size:24px;
-    font-weight:600;
+/* RESULT */
+
+.result-box {
+    margin-top: 26px;
+    background: #effaf8;
+    border: 1px solid #ccece5;
+    border-radius: 13px;
+    padding: 21px;
 }
 
-.tech-list{
-    margin-top:10px;
-    line-height:2;
+.result-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-.footer-note{
-    margin-top:20px;
-    color:#94a3b8;
-    font-size:13px;
+.result-top h3 {
+    font-size: 15px;
+    color: #175d59;
 }
 
-@media(max-width:950px){
-
-.main-grid{
-    grid-template-columns:1fr;
+.completed {
+    background: #d4f4e8;
+    color: #16845e;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 7px 10px;
+    border-radius: 20px;
 }
 
-.stats{
-    grid-template-columns:1fr;
+.result-label {
+    color: #66847f;
+    font-size: 11px;
+    margin-top: 23px;
+    letter-spacing: .7px;
 }
 
-.header h1{
-    font-size:2.2rem;
+.result-value {
+    font-size: 42px;
+    font-weight: 800;
+    color: #087f7c;
+    margin-top: 7px;
 }
 
+.result-molecule {
+    font-size: 12px;
+    color: #66847f;
+    margin-top: 10px;
+    overflow-wrap: anywhere;
 }
 
+.result-level {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.low {
+    background: #ffe7e7;
+    color: #c34d4d;
+}
+
+.medium {
+    background: #fff1d7;
+    color: #a66b11;
+}
+
+.high {
+    background: #d9f6e9;
+    color: #16845e;
+}
+
+/* ANALYSIS */
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.analysis-item {
+    background: #f7f9fc;
+    border: 1px solid #e9eef4;
+    padding: 17px;
+    border-radius: 11px;
+}
+
+.analysis-item small {
+    font-size: 11px;
+    color: #8b98a9;
+}
+
+.analysis-item h3 {
+    font-size: 21px;
+    color: #243953;
+    margin-top: 9px;
+}
+
+/* CHART */
+
+.chart-card {
+    margin-top: 22px;
+}
+
+.chart-wrapper {
+    height: 235px;
+    position: relative;
+    width: 100%;
+}
+
+.chart-note {
+    font-size: 11px;
+    color: #929eaf;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #8a98aa;
+    font-size: 12px;
+    margin-top: 35px;
+    border-top: 1px solid #e3eaf1;
+}
+
+.footer span {
+    color: #109b96;
+    font-weight: 700;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 {
+        font-size: 26px;
+    }
+}
+
+@media(max-width:480px) {
+    .container {
+        padding: 25px 15px;
+    }
+
+    .header {
+        padding: 16px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .analysis-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .card {
+        padding: 19px;
+    }
+}
 </style>
 </head>
 
 <body>
 
-<div class="background"></div>
+<!-- HEADER -->
 
-<div class="container">
-
-<div class="header">
-    <h1>🧬 Molecular Property Prediction</h1>
-    <p>Transformer-Based Drug Solubility Prediction Platform</p>
-</div>
-
-<div class="main-grid">
-
-    <!-- LEFT PANEL -->
-
-    <div class="card">
-
-        <h2>🔬 Molecule Analysis</h2>
-
-        <form action="/predict" method="POST">
-
-            <input
-            type="text"
-            name="smiles"
-            class="input-box"
-            placeholder="Enter SMILES notation (Example: CCO)"
-            required>
-
-            <button class="predict-btn" type="submit">
-                🚀 Predict Solubility
-            </button>
-
-        </form>
-
-        {% if prediction %}
-
-        <div class="result">
-
-            <h3>Prediction Complete</h3>
-
-            <p><strong>SMILES:</strong> {{ smiles }}</p>
-
-            <div class="prediction-value">
-                {{ prediction }}
-            </div>
-
-            {% if prediction < -1 %}
-                <div class="status low">
-                    🔴 Poorly Soluble Molecule
-                </div>
-            {% elif prediction < 1 %}
-                <div class="status medium">
-                    🟡 Moderately Soluble Molecule
-                </div>
-            {% else %}
-                <div class="status high">
-                    🟢 Highly Soluble Molecule
-                </div>
-            {% endif %}
-
-        </div>
-
-        {% endif %}
-
-        <div class="stats">
-
-            <div class="stat-card">
-                <h4>Model</h4>
-                <p>Transformer</p>
-            </div>
-
-            <div class="stat-card">
-                <h4>Max Length</h4>
-                <p>50</p>
-            </div>
-
-            <div class="stat-card">
-                <h4>Status</h4>
-                <p>Active</p>
-            </div>
-
-        </div>
-
+<header class="header">
+    <div class="brand">
+        <div class="brand-icon">🧬</div>
+        MolecuLens
     </div>
 
-    <!-- RIGHT PANEL -->
+    <div class="header-status">
+        <span class="dot"></span>
+        Prediction System Online
+    </div>
+</header>
 
-    <div class="card">
+<main class="container">
 
-        <h2>🧪 Molecular Insights</h2>
+    <!-- WELCOME -->
 
-        <div class="side-card">
-            <h3>Entered Molecule</h3>
-            <div class="metric">
-                {% if smiles %}
-                {{ smiles }}
-                {% else %}
-                Waiting...
-                {% endif %}
-            </div>
-        </div>
+    <section class="welcome">
+        <small>MOLECULAR INTELLIGENCE PLATFORM</small>
 
-        <div class="side-card">
-            <h3>SMILES Length</h3>
-            <div class="metric">
-                {% if smiles %}
-                {{ smiles|length }}
-                {% else %}
-                0
-                {% endif %}
-            </div>
-        </div>
+        <h1>Molecular Property Analysis</h1>
 
-        <div class="side-card">
-            <h3>Solubility Level</h3>
-            <div class="metric">
-                {% if prediction %}
+        <p>
+            Explore molecular solubility through AI-powered
+            predictions and interactive analytical visualizations.
+        </p>
+    </section>
+
+    <div class="dashboard">
+
+        <!-- LEFT: INPUT -->
+
+        <section>
+
+            <div class="card">
+
+                <h2 class="card-heading">Molecule Input</h2>
+
+                <p class="card-description">
+                    Enter a SMILES sequence to analyze its molecular solubility.
+                </p>
+
+                <form action="/predict" method="POST">
+
+                    <label class="input-label" for="smiles">
+                        MOLECULAR SMILES
+                    </label>
+
+                    <input
+                        type="text"
+                        name="smiles"
+                        id="smiles"
+                        class="input-field"
+                        placeholder="Example: CCO"
+                        value="{{ smiles if smiles is defined else '' }}"
+                        required
+                    >
+
+                    <div class="example">
+                        Sample molecules:
+                        <span onclick="setExample('CCO')">CCO</span>
+                        <span onclick="setExample('CC')">CC</span>
+                        <span onclick="setExample('O')">O</span>
+                    </div>
+
+                    <button class="predict-btn" type="submit">
+                        ✦ &nbsp; Analyze Molecule
+                    </button>
+
+                </form>
+
+                {% if prediction is defined %}
+
+                <div class="result-box">
+
+                    <div class="result-top">
+                        <h3>Prediction Summary</h3>
+                        <span class="completed">COMPLETED</span>
+                    </div>
+
+                    <p class="result-label">
+                        PREDICTED LOGS VALUE
+                    </p>
+
+                    <div class="result-value">
+                        {{ prediction }}
+                    </div>
+
+                    <p class="result-molecule">
+                        SMILES: {{ smiles }}
+                    </p>
+
                     {% if prediction < -1 %}
-                    Low
+                    <span class="result-level low">
+                        Low Solubility
+                    </span>
                     {% elif prediction < 1 %}
-                    Medium
+                    <span class="result-level medium">
+                        Moderate Solubility
+                    </span>
                     {% else %}
-                    High
+                    <span class="result-level high">
+                        High Solubility
+                    </span>
                     {% endif %}
+
+                </div>
+
                 {% else %}
-                    --
+
+                <div class="empty-state">
+                    <div class="empty-icon">⚗️</div>
+                    <h3>Ready for Molecular Analysis</h3>
+                    <p>Your prediction results will appear here.</p>
+                </div>
+
                 {% endif %}
+
             </div>
-        </div>
 
-        <div class="side-card">
-            <h3>Application Area</h3>
-            <div class="metric">
-                Drug Discovery
+            <!-- MOLECULE DETAILS -->
+
+            <div class="card" style="margin-top:22px;">
+
+                <h2 class="card-heading">Molecular Overview</h2>
+
+                <p class="card-description">
+                    Basic information about the submitted molecule.
+                </p>
+
+                <div class="analysis-grid">
+
+                    <div class="analysis-item">
+                        <small>SMILES LENGTH</small>
+                        <h3>
+                            {{ smiles|length if smiles is defined else 0 }}
+                        </h3>
+                    </div>
+
+                    <div class="analysis-item">
+                        <small>SEQUENCE LIMIT</small>
+                        <h3>50</h3>
+                    </div>
+
+                    <div class="analysis-item">
+                        <small>MODEL</small>
+                        <h3 style="font-size:16px">Transformer</h3>
+                    </div>
+
+                    <div class="analysis-item">
+                        <small>STATUS</small>
+                        <h3 style="font-size:16px;color:#119e9a">
+                            {% if prediction is defined %}
+                            Analyzed
+                            {% else %}
+                            Pending
+                            {% endif %}
+                        </h3>
+                    </div>
+
+                </div>
+
             </div>
-        </div>
 
-        <div class="side-card">
-            <h3>Technology Stack</h3>
+        </section>
 
-            <div class="tech-list">
-                ✓ Transformer Network<br>
-                ✓ PyTorch<br>
-                ✓ Flask<br>
-                ✓ SMILES Encoding<br>
-                ✓ Deep Learning
+        <!-- RIGHT: ANALYTICS -->
+
+        <section>
+
+            <div class="card">
+
+                <h2 class="card-heading">Prediction Analytics</h2>
+
+                <p class="card-description">
+                    Visual representation of the predicted molecular property.
+                </p>
+
+                {% if prediction is defined %}
+
+                <div class="chart-wrapper">
+                    <canvas id="predictionChart"></canvas>
+                </div>
+
+                <p class="chart-note">
+                    The chart displays the model's predicted LogS value.
+                    It is an analytical visualization, not a confidence score.
+                </p>
+
+                {% else %}
+
+                <div class="empty-state" style="padding:55px 15px;">
+                    <div class="empty-icon">📊</div>
+                    <h3>Analytics Awaiting Data</h3>
+                    <p>
+                        Submit a molecule to generate the prediction graph.
+                    </p>
+                </div>
+
+                {% endif %}
+
             </div>
-        </div>
 
-        <div class="side-card">
-            <h3>Prediction Guide</h3>
+            <div class="card chart-card">
 
-            <div class="tech-list">
-                🔴 Low : less than -1<br>
-                🟡 Medium : -1 to 1<br>
-                🟢 High : greater than 1
+                <h2 class="card-heading">About This Analysis</h2>
+
+                <p class="card-description" style="margin-bottom:0;line-height:1.9;">
+                    This platform uses a Transformer-based deep learning
+                    model to estimate molecular solubility from SMILES
+                    representations. The prediction is intended for
+                    research and educational exploration.
+                </p>
+
+                <div style="
+                    margin-top:20px;
+                    padding:15px;
+                    background:#f0f8f8;
+                    border-radius:10px;
+                    border-left:3px solid #119e9a;
+                ">
+                    <p style="font-size:12px;color:#42636a;line-height:1.8;">
+                        <strong>Research Application</strong><br>
+                        Molecular property estimation for computational
+                        chemistry and early-stage drug discovery research.
+                    </p>
+                </div>
+
             </div>
-        </div>
 
-        <div class="footer-note">
-            AI-powered molecular solubility estimation for pharmaceutical research and drug discovery.
-        </div>
+        </section>
 
     </div>
 
-</div>
+</main>
 
-</div>
+<footer class="footer">
+    <span>MolecuLens</span> · AI-Powered Molecular Property Prediction
+    <br>
+    Built with Python, PyTorch and Flask
+</footer>
+
+<script>
+function setExample(value) {
+    document.getElementById("smiles").value = value;
+}
+
+{% if prediction is defined %}
+
+const predictionValue = Number({{ prediction|tojson }});
+
+const chartCanvas = document.getElementById("predictionChart");
+const ctx = chartCanvas.getContext("2d");
+
+const gradient = ctx.createLinearGradient(0, 0, 400, 0);
+gradient.addColorStop(0, "#18b7ae");
+gradient.addColorStop(1, "#6479db");
+
+const minValue = Math.min(-5, Math.floor(predictionValue - 1));
+const maxValue = Math.max(5, Math.ceil(predictionValue + 1));
+
+new Chart(ctx, {
+    type: "bar",
+
+    data: {
+        labels: ["Predicted LogS"],
+
+        datasets: [{
+            label: "Predicted Value",
+            data: [predictionValue],
+            backgroundColor: gradient,
+            borderRadius: 8,
+            barThickness: 35
+        }]
+    },
+
+    options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                display: false
+            },
+
+            tooltip: {
+                backgroundColor: "#172b48",
+                padding: 12,
+                callbacks: {
+                    label: function(context) {
+                        return "LogS: " + context.raw;
+                    }
+                }
+            }
+        },
+
+        scales: {
+            x: {
+                min: minValue,
+                max: maxValue,
+                grid: {
+                    color: "#edf1f5"
+                },
+                ticks: {
+                    color: "#8390a2"
+                },
+                title: {
+                    display: true,
+                    text: "Predicted LogS",
+                    color: "#65748a"
+                }
+            },
+
+            y: {
+                grid: {
+                    display: false
+                },
+                ticks: {
+                    color: "#34445b",
+                    font: {
+                        weight: "600"
+                    }
+                }
+            }
+        }
+    }
+});
+
+{% endif %}
+</script>
 
 </body>
 </html>
-```
